@@ -8,7 +8,7 @@ data "aws_ami" "amazon_linux" {
 }
 
 resource "aws_security_group" "demo_sg" {
-  name        = "demo_sg"
+  name        = "demo_s"
   description = "Allow SSH and HTTP"
 
   ingress {
@@ -47,6 +47,6 @@ resource "aws_instance" "demo_ec2" {
               EOF
 
   tags = {
-    Name = "AtlantisDemo"
+    Name = "demo"
   }
 }
