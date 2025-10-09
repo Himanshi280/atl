@@ -8,7 +8,7 @@
 # }
 
 resource "aws_security_group" "demo_sg" {
-  name        = "demo_s"
+  name        = "demo_001"
   description = "Allow SSH and HTTP"
 
   ingress {
