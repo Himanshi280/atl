@@ -1,14 +1,14 @@
-data "aws_ami" "amazon_linux" {
-  most_recent = true
-  owners      = ["amazon"]
-  filter {
-    name   = "name"
-    values = ["amzn2-ami-hvm-*-x86_64-gp2"]
-  }
-}
+# data "aws_ami" "amazon_linux" {
+#   most_recent = true
+#   owners      = ["amazon"]
+#   filter {
+#     name   = "name"
+#     values = ["al2023-ami-2023.9.20250929.0-kernel-6.1-x86_64"]
+#   }
+# }
 
 resource "aws_security_group" "demo_sg" {
-  name        = "demo_sg"
+  name        = "demo_001"
   description = "Allow SSH and HTTP"
 
   ingress {
@@ -34,7 +34,7 @@ resource "aws_security_group" "demo_sg" {
 }
 
 resource "aws_instance" "demo_ec2" {
-  ami                    = data.aws_ami.amazon_linux.id
+  ami                    = "ami-04c08fd8aa14af291"
   instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.demo_sg.id]
 
@@ -47,6 +47,6 @@ resource "aws_instance" "demo_ec2" {
               EOF
 
   tags = {
-    Name = "AtlantisDemo"
+    Name = "demsemoooooooooooo"
   }
 }
